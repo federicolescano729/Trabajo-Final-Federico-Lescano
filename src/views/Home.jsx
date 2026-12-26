@@ -1,8 +1,8 @@
 const Home = () => {
     return ( 
         <>
-        <h1>Mi proyecto</h1>
-        <p>aca voy a guardar mi proyecto</p>
+        <h1>Mis Productos</h1>
+        <p>aca voy a mostrar los productos</p>
         </>
     )
 }
