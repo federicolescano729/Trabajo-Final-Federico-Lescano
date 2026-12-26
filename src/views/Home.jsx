@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { ProductCard } from "../components/ProductCard"
 
 const Home = () => {
     const [products, setProducts] = useState([])
@@ -32,15 +33,11 @@ const Home = () => {
         <h1>Mis Productos</h1>
         {loading && <p>Cargando productos... </p>}
         {error && <p>{error} </p>}
-        
+
         <section>
-            {products.map((product)=> (
-                <div key = {product.id}>
-                    <img src = {product.thumbnail} alt={product.title} width="150" />
-                    <h2>{product.title}</h2>
-                    <p>Precio: ${product.price}</p>
-                    <p>Categoria: {product.category}</p>
-                </div>
+
+            {products.map((product)=>(
+                <ProductCard key={product.id} product={product} />
             ))}
         </section>
         </>
