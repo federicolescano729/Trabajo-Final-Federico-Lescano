@@ -28,6 +28,10 @@ const Home = () => {
         fetchingProducts()
     }, [])
 
+    const handleDelete = (id) => {
+        setProducts(products.filter((product)=> product.id !== id))
+    }
+
     return (
         <>
         <h1>Mis Productos</h1>
@@ -37,7 +41,7 @@ const Home = () => {
         <section>
 
             {products.map((product)=>(
-                <ProductCard key={product.id} product={product} />
+                <ProductCard key={product.id} product={product} onDelete={handleDelete} />
             ))}
         </section>
         </>
