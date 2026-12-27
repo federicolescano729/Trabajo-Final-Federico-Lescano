@@ -8,6 +8,7 @@ const Home = () => {
     const [title, setTitle] = useState("")
     const [price, setPrice] = useState("")
     const [category, setCategory] = useState("")
+    const [productToEdit, setProductToEdit] = useState ({})
 
 
     const fetchingProducts = async () => {
@@ -45,13 +46,29 @@ const Home = () => {
         return
     }
 
-    const newProduct = {id: crypto.randomUUID(), title, price, category}
+    if (!productToEdit.id){
+        const newProduct = {id: crypto.randomUUID(), title, price, category}
     setProducts([newProduct, ...products])
+    } else {
+        const editingProduct = {
+            id: productToEdit.id , title , price , category , thumbnail: productToEdit.thumbnail
+        }
+        setProducts(products.map((product) => product.id === productToEdit.id ? editingProduct : product))
+    }
 
     setTitle("")
     setPrice("")
     setCategory("")
+    setProductToEdit({})
     }
+
+    const handleEdit = (product) => {
+        setProductToEdit(product)
+        setTitle(product.title)
+        setPrice(product.price)
+        setCategory(product.category)
+    }
+
 
     return (
         <>
@@ -78,7 +95,7 @@ const Home = () => {
             onChange={(e)=> setCategory(e.target.value)} 
             />
 
-            <button>Agregar</button>
+            <button>{productToEdit.id ? "Editar" : "Agregar"}</button>
         </form>
 
 
@@ -89,7 +106,7 @@ const Home = () => {
         <section>
 
             {products.map((product)=>(
-                <ProductCard key={product.id} product={product} onDelete={handleDelete} />
+                <ProductCard key={product.id} product={product} onDelete={handleDelete} onEdit={handleEdit} />
             ))}
         </section>
         </>
