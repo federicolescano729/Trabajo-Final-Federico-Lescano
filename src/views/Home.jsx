@@ -9,6 +9,7 @@ const Home = () => {
     const [price, setPrice] = useState("")
     const [category, setCategory] = useState("")
     const [productToEdit, setProductToEdit] = useState ({})
+    const [search, setSearch] = useState("")
 
 
     const fetchingProducts = async () => {
@@ -69,6 +70,8 @@ const Home = () => {
         setCategory(product.category)
     }
 
+    const filteredProducts = products.filter((product)=> product.title.toLowerCase().includes(search.toLowerCase()))
+
 
     return (
         <>
@@ -98,14 +101,20 @@ const Home = () => {
             <button>{productToEdit.id ? "Editar" : "Agregar"}</button>
         </form>
 
-
+        <input
+        type="search"
+        placeholder="Buscar productos..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        />
+        <p>Total de productos: {filteredProducts.length}</p>
 
         {loading && <p>Cargando productos... </p>}
         {error && <p>{error} </p>}
 
         <section>
 
-            {products.map((product)=>(
+            {filteredProducts.map((product)=>(
                 <ProductCard key={product.id} product={product} onDelete={handleDelete} onEdit={handleEdit} />
             ))}
         </section>
