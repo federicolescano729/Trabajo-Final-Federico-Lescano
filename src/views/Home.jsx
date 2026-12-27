@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react"
+import { useState, useContext } from "react"
 import { ProductCard } from "../components/ProductCard"
+import { ProductContext } from "../context/ProductContext"
 
 const Home = () => {
-    const [products, setProducts] = useState([])
-    const [loading, setLoading] = useState(true)
-    const [error, setError] = useState("")
+    const {products,setProducts, loading, error} = useContext(ProductContext)
     const [title, setTitle] = useState("")
     const [price, setPrice] = useState("")
     const [category, setCategory] = useState("")
@@ -28,11 +27,6 @@ const Home = () => {
 
     setLoading(false)
     }
-
-
-    useEffect (() => {
-        fetchingProducts()
-    }, [])
 
     const handleDelete = (id) => {
         setProducts(products.filter((product)=> product.id !== id))
