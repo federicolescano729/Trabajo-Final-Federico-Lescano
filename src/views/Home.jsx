@@ -30,6 +30,13 @@ const Home = () => {
 
     const handleDelete = (id) => {
         setProducts(products.filter((product)=> product.id !== id))
+
+        if (productToEdit.id === id) {
+            setTitle("")
+            setPrice("")
+            setCategory("")
+            setProductToEdit({})
+        }
     }
 
     const handleSubmit = (e) => {
