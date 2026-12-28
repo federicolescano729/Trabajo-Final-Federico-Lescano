@@ -1,16 +1,30 @@
-# React + Vite
+# Catálogo de Celulares
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para ver, agregar, editar, borrar y buscar celulares.
 
-Currently, two official plugins are available:
+## Tecnologias
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+-React
+-JavaScript
+-React Router DOM
+-CSS
+-Vite
+-API gratuita DummyJSON (con fetch)
 
-## React Compiler
+# Como ejecutarlo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Tener instalado Node.js
+2. git clone 
+3. cd Trabajo-Final-Federico-Lescano
+4. npm install
+5. npm run dev
+6. Abrir 
 
-## Expanding the ESLint configuration
+# Aclaración
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+La API no guarda modificaciones, asi que los cambios se manejan con el estado de React y se pierden al recargar la página.
+
+# Autor
+
+Federico Nicolas Lescano
+
