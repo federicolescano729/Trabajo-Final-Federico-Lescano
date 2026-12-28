@@ -2,7 +2,7 @@
 
 Aplicación web para ver, agregar, editar, borrar y buscar celulares.
 
-## Tecnologias
+# Tecnologias
 
 -React
 -JavaScript
