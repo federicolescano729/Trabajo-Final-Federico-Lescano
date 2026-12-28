@@ -10,24 +10,6 @@ const Home = () => {
     const [productToEdit, setProductToEdit] = useState ({})
     const [search, setSearch] = useState("")
 
-
-    const fetchingProducts = async () => {
-        try {
-        const response = await fetch("https://dummyjson.com/products", {method:"GET"})
-
-        if (response.ok) {
-            const data = await response.json()
-            setProducts(data.products)
-        } else {
-            setError("Error al consultar al backend")
-        }
-    } catch {
-        setError("No se pudo conectar, intentalo de nuevo")
-    }
-
-    setLoading(false)
-    }
-
     const handleDelete = (id) => {
         setProducts(products.filter((product)=> product.id !== id))
 
@@ -47,6 +29,11 @@ const Home = () => {
         alert("Completa todos los campos")
         return
     }
+
+    if (Number(price) <= 0) {
+    alert("El precio debe ser mayor a cero")
+    return
+}
 
     if (!productToEdit.id){
         const newProduct = {id: crypto.randomUUID(), title, price, category}
@@ -73,6 +60,8 @@ const Home = () => {
 
     const filteredProducts = products.filter((product)=> product.title.toLowerCase().includes(search.toLowerCase()))
 
+    
+
 
     return (
         <>
@@ -83,6 +72,7 @@ const Home = () => {
             placeholder="Nombre" 
             value={title} 
             onChange={(e)=> setTitle(e.target.value)} 
+            required
             />
 
             <input 
@@ -90,6 +80,7 @@ const Home = () => {
             placeholder="Precio" 
             value={price} 
             onChange={(e)=> setPrice(e.target.value)} 
+            required
             />
 
             <input 
@@ -97,6 +88,7 @@ const Home = () => {
             placeholder="Categoria" 
             value={category} 
             onChange={(e)=> setCategory(e.target.value)} 
+            required
             />
 
             <button>{productToEdit.id ? "Editar" : "Agregar"}</button>
@@ -116,8 +108,18 @@ const Home = () => {
         <section>
 
             {filteredProducts.map((product)=>(
-                <ProductCard key={product.id} product={product} onDelete={handleDelete} onEdit={handleEdit} />
+                <ProductCard 
+                key={product.id} 
+                product={product} 
+                onDelete={handleDelete} 
+                onEdit={handleEdit} 
+                />
             ))}
+
+            {filteredProducts.length === 0 && (
+    <p>No se encontraron productos.</p>
+)}
+            
         </section>
         </>
     )

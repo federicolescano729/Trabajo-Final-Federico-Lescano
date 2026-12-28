@@ -28,7 +28,7 @@ const ProductProvider = ({children}) => {
     }, [])
 
     return (
-        <ProductContext.Provider value={{products, setProducts, loading, error}}>
+        <ProductContext.Provider value={{products, setProducts, loading, error, setLoading, setError}}>
             {children}
         </ProductContext.Provider>
     )
