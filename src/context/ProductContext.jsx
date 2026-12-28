@@ -10,7 +10,7 @@ const ProductProvider = ({children}) => {
 
     const fetchingProducts = async () => {
         try {
-            const response = await fetch ("https://dummyjson.com/products", {method:"GET"})
+            const response = await fetch ("https://dummyjson.com/products/category/smartphones", {method:"GET"})
 
             if (response.ok) {
                 const data = await response.json()

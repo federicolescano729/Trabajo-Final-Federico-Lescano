@@ -104,7 +104,7 @@ const Home = () => {
 
         <input
         type="search"
-        placeholder="Buscar productos..."
+        placeholder="Buscar celulares..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         />

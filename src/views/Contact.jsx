@@ -2,7 +2,7 @@ const Contact = () => {
     return (
         <>
         <h1>Contacto</h1>
-        <p>Por consultas sobre los productos, escribinos.</p>
+        <p>Por consultas sobre los celulares, escribinos.</p>
         </>
     )
 }
